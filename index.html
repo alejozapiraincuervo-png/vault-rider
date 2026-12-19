@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#4fb3e8">
+  <meta name="description" content="Vault Rider - a fast 2D arcade motocross game. Race to the finish line, hold wheelies, and land your jumps.">
+  <title>Vault Rider - Arcade Motocross</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6a1a'/%3E%3Ccircle cx='18' cy='44' r='9' fill='%23171a20'/%3E%3Ccircle cx='46' cy='44' r='9' fill='%23171a20'/%3E%3Cpath d='M14 36l14-14 12 6 8 12' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Vault Rider game"></canvas>
+
+  <div id="hud">
+    <div class="hud-item">
+      <span class="hud-label">LEVEL</span>
+      <span id="hud-level">1/5</span>
+    </div>
+    <div class="hud-item hud-time">
+      <span class="hud-label">TIME</span>
+      <span id="hud-time">0.00</span>
+    </div>
+    <div class="hud-item hud-right">
+      <span class="hud-label">BEST</span>
+      <span id="hud-best">--</span>
+    </div>
+  </div>
+
+  <div id="touch" aria-hidden="true">
+    <div class="touch-group">
+      <button class="tbtn" type="button" data-action="leanBack">LEAN BACK</button>
+      <button class="tbtn" type="button" data-action="leanForward">LEAN FWD</button>
+    </div>
+    <div class="touch-group">
+      <button class="tbtn" type="button" data-action="brake">BRAKE</button>
+      <button class="tbtn tbtn-gas" type="button" data-action="gas">GAS</button>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <div class="card">
+      <div id="ov-badge" class="badge">ARCADE MOTOCROSS</div>
+      <h1 id="ov-title">VAULT RIDER</h1>
+      <p id="ov-sub"></p>
+      <div id="ov-stats" class="stats"></div>
+      <button id="ov-btn" type="button">Start Ride</button>
+      <p id="ov-hint" class="ov-hint"></p>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">Vault Rider needs JavaScript to run. Turn it on and reload the page.</div>
+  </noscript>
+
+  <script src="js/levels.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
