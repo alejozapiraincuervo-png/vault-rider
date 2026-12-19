@@ -1,0 +1,368 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #4fb3e8;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #10202c;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* ---------- HUD ---------- */
+
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) 14px 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 6px 12px 7px;
+  border-radius: 12px;
+  background: rgba(12, 24, 34, 0.42);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.hud-item.hud-time {
+  align-items: center;
+}
+
+.hud-item.hud-right {
+  align-items: flex-end;
+}
+
+.hud-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0.75;
+}
+
+#hud-level,
+#hud-time,
+#hud-best {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+#hud-time {
+  font-size: 22px;
+  color: #ffd24a;
+}
+
+#hud-level {
+  max-width: 44vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Touch controls ---------- */
+
+#touch {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 0 16px max(16px, env(safe-area-inset-bottom));
+  z-index: 6;
+  pointer-events: none;
+}
+
+.touch-group {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.tbtn {
+  pointer-events: auto;
+  touch-action: none;
+  border: 0;
+  border-radius: 18px;
+  min-width: 74px;
+  height: 62px;
+  padding: 0 10px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background: rgba(16, 30, 42, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition: transform 0.06s ease, background 0.06s ease;
+}
+
+.tbtn-gas {
+  background: rgba(255, 106, 26, 0.88);
+  border-color: rgba(255, 255, 255, 0.6);
+  min-width: 88px;
+}
+
+.tbtn.active {
+  transform: scale(0.94);
+  background: rgba(255, 210, 74, 0.92);
+  color: #10202c;
+}
+
+.tbtn-gas.active {
+  background: #ffd24a;
+  color: #10202c;
+}
+
+@media (pointer: coarse), (max-width: 820px) {
+  #touch {
+    display: flex;
+  }
+}
+
+/* ---------- Overlay ---------- */
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(8, 20, 30, 0.42);
+  z-index: 10;
+  transition: opacity 0.18s ease;
+}
+
+#overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.card {
+  width: min(440px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  text-align: center;
+  padding: 22px 22px 20px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #ffffff 0%, #eef7fc 100%);
+  box-shadow: 0 22px 60px rgba(4, 16, 26, 0.4), 0 2px 0 rgba(255, 255, 255, 0.8) inset;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffe7d6;
+  color: #c2470a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.card h1 {
+  margin: 10px 0 6px;
+  font-size: clamp(30px, 8vw, 42px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: #10202c;
+  font-weight: 900;
+}
+
+.card h1 span {
+  color: #ff6a1a;
+}
+
+#ov-sub {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #3a4b59;
+}
+
+.stats {
+  display: none;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #10202c;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats.show {
+  display: block;
+}
+
+.stats .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 3px 0;
+  font-size: 14px;
+}
+
+.stats .row strong {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.stats .row.best strong {
+  color: #ffd24a;
+}
+
+.stats .tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #2bd47d;
+  color: #052616;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+
+#ov-btn {
+  display: inline-block;
+  width: 100%;
+  margin-top: 2px;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ff8a3d 0%, #ff6a1a 100%);
+  color: #ffffff;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #c74a05, 0 10px 20px rgba(255, 106, 26, 0.35);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+
+#ov-btn:hover {
+  filter: brightness(1.04);
+}
+
+#ov-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #c74a05, 0 6px 12px rgba(255, 106, 26, 0.3);
+}
+
+#ov-btn:focus-visible {
+  outline: 3px solid #10202c;
+  outline-offset: 3px;
+}
+
+.ov-hint {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #5a6a77;
+}
+
+.ov-hint b {
+  color: #10202c;
+  font-weight: 700;
+}
+
+.noscript {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: #10202c;
+  color: #ffffff;
+  z-index: 50;
+}
+
+@media (max-height: 520px) {
+  .card {
+    padding: 14px 18px 14px;
+  }
+  .card h1 {
+    font-size: 28px;
+    margin: 6px 0 4px;
+  }
+  #ov-sub {
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .ov-hint {
+    margin-top: 10px;
+    font-size: 11px;
+  }
+  #ov-btn {
+    padding: 11px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  #hud {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .hud-item {
+    padding: 5px 9px 6px;
+  }
+  #hud-level,
+  #hud-best {
+    font-size: 14px;
+  }
+  #hud-time {
+    font-size: 19px;
+  }
+  .tbtn {
+    min-width: 64px;
+    height: 56px;
+    font-size: 11px;
+  }
+  .tbtn-gas {
+    min-width: 76px;
+  }
+}
